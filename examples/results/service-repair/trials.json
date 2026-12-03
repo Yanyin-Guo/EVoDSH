@@ -1,0 +1,1580 @@
+[
+  {
+    "id": "focused-backoff-cap",
+    "taskId": "backoff-cap",
+    "title": "修复重试退避上限",
+    "split": "test",
+    "version": "focused",
+    "policy": {
+      "preflight": true,
+      "contextScope": "failure-closure"
+    },
+    "passed": true,
+    "artifactPassed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 3,
+    "totalTokens": 11323,
+    "outputTokens": 247,
+    "durationSeconds": 10.766,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/retry_delay.py",
+          "failures": [
+            {
+              "actual": 32,
+              "args": [
+                4,
+                2,
+                10
+              ],
+              "expected": 10
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "3f2ec26ae7a23a92f21685dd82dafbd099f21212c663656e7422effa6e75600e"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Return min(cap, base * 2**max(0, attempt)). Attempt zero uses base; negative attempts are clamped to zero.",
+          "files": [
+            {
+              "path": "service/retry_delay.py",
+              "sha256": "cd7e5810d2cea865528f150da83b6e8729e820ed988c12c2513490e2c37f1efc",
+              "source": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n"
+            }
+          ],
+          "target": "service/retry_delay.py"
+        },
+        "resultSha256": "a92ab7b8bf31abc4510d3126da0cfa139e7316c69598dd67e123b70c57e13d85"
+      },
+      {
+        "index": 3,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/retry_delay.py"
+        },
+        "resultSha256": "69f71a89f6a4aec975c28b6130bf150e998fef20e48be4d15addc4eab5d5d55a"
+      },
+      {
+        "index": 4,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n",
+    "sourceAfter": "def retry_delay(attempt, base, cap):\n    return min(cap, base * (2 ** max(0, attempt)))\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 227,
+        "outputTokens": 127,
+        "totalTokens": 3682,
+        "cacheReadTokens": 3328
+      },
+      {
+        "inputTokens": 141,
+        "outputTokens": 29,
+        "totalTokens": 3754,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 212,
+        "outputTokens": 91,
+        "totalTokens": 3887,
+        "cacheReadTokens": 3584
+      }
+    ],
+    "traceSha256": "b5e969e59976c19e2a5c49c4c75a2089e0e3d82e885b2308b43065cce064ff2d",
+    "preflightBytes": 551,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "d0bc7e67b4b55a2f45e14a3ae3a188dd94d01e2937be8a1d669cc568d8b10817"
+  },
+  {
+    "id": "focused-ordered-tags",
+    "taskId": "ordered-tags",
+    "title": "修复标签去重顺序",
+    "split": "test",
+    "version": "focused",
+    "policy": {
+      "preflight": true,
+      "contextScope": "failure-closure"
+    },
+    "passed": true,
+    "artifactPassed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 4,
+    "totalTokens": 15887,
+    "outputTokens": 540,
+    "durationSeconds": 13.145,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/unique_tags.py",
+          "failures": [
+            {
+              "actual": [
+                "a",
+                "b"
+              ],
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "b"
+                ]
+              ],
+              "expected": [
+                "b",
+                "a"
+              ]
+            },
+            {
+              "actual": [
+                "",
+                " a ",
+                "a"
+              ],
+              "args": [
+                [
+                  " a ",
+                  "",
+                  "a"
+                ]
+              ],
+              "expected": [
+                "a"
+              ]
+            }
+          ],
+          "passed": false,
+          "passedChecks": 0
+        },
+        "resultSha256": "a9f2dbc14ef53307883e1e9eb9012cf37bf4e37e663f0110a47cee47fb9e237c"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Strip whitespace, drop empty strings, and keep only the first occurrence of each case-sensitive tag in original order.",
+          "files": [
+            {
+              "path": "service/unique_tags.py",
+              "sha256": "2fba7ab7a6b9d42e047d8cc629fe660c0e4d33cf6e30afeaa8dad06a607792f8",
+              "source": "def unique_tags(tags):\n    return sorted(set(tags))\n"
+            }
+          ],
+          "target": "service/unique_tags.py"
+        },
+        "resultSha256": "ebcb6b48b5c0652197e43dbf602e243f69d47c682cc323055d3456a39f0270fd"
+      },
+      {
+        "index": 3,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Strip whitespace, drop empty strings, and keep only the first occurrence of each case-sensitive tag in original order.",
+          "files": [
+            {
+              "path": "service/unique_tags.py",
+              "sha256": "2fba7ab7a6b9d42e047d8cc629fe660c0e4d33cf6e30afeaa8dad06a607792f8",
+              "source": "def unique_tags(tags):\n    return sorted(set(tags))\n"
+            }
+          ],
+          "target": "service/unique_tags.py"
+        },
+        "resultSha256": "ebcb6b48b5c0652197e43dbf602e243f69d47c682cc323055d3456a39f0270fd"
+      },
+      {
+        "index": 4,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/unique_tags.py"
+        },
+        "resultSha256": "6ff1261fb46103b2d5e77e5140d4fec1a5ee8462fdeb3d9e3eb884cb6b80b5d5"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def unique_tags(tags):\n    return sorted(set(tags))\n",
+    "sourceAfter": "def unique_tags(tags):\n    seen = set()\n    result = []\n    for tag in tags:\n        stripped = tag.strip()\n        if not stripped or stripped in seen:\n            continue\n        seen.add(stripped)\n        result.append(stripped)\n    return result\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 240,
+        "outputTokens": 59,
+        "totalTokens": 3627,
+        "cacheReadTokens": 3328
+      },
+      {
+        "inputTokens": 174,
+        "outputTokens": 183,
+        "totalTokens": 3941,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 142,
+        "outputTokens": 29,
+        "totalTokens": 4011,
+        "cacheReadTokens": 3840
+      },
+      {
+        "inputTokens": 199,
+        "outputTokens": 269,
+        "totalTokens": 4308,
+        "cacheReadTokens": 3840
+      }
+    ],
+    "traceSha256": "c53f0d00d8ca07c5bd21e9b9a25cecd62a9efc7ac8ba330d8fbe34f66a441b30",
+    "preflightBytes": 633,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "cb356dfbd6b2f2ee2bc520cab0a8c3b590085fae58273b6b7d76cf6c5cae41df"
+  },
+  {
+    "id": "focused-page-boundary",
+    "taskId": "page-boundary",
+    "title": "修复分页结束条件",
+    "split": "validation",
+    "version": "focused",
+    "policy": {
+      "preflight": true,
+      "contextScope": "failure-closure"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 3,
+    "totalTokens": 11357,
+    "outputTokens": 249,
+    "durationSeconds": 10.335,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/next_offset.py",
+          "failures": [
+            {
+              "actual": 10,
+              "args": [
+                0,
+                10,
+                10
+              ],
+              "expected": null
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "fe8932eceef49637412c730b4d258111bbd7419bf5789b7481102c910cdbe98b"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "For positive limit, return offset+limit only if it is strictly less than total; otherwise return None. A nonpositive limit returns None.",
+          "files": [
+            {
+              "path": "service/next_offset.py",
+              "sha256": "7b7cff85a09e164d08ef9b20f5eb26259da99e947fe09b8a99c8953b95ae4587",
+              "source": "def next_offset(offset, limit, total):\n    if offset + limit <= total:\n        return offset + limit\n    return None\n"
+            }
+          ],
+          "target": "service/next_offset.py"
+        },
+        "resultSha256": "6f42d2dc1554dd568716d2cfed5fbbb3ad81e9f2acfd731819589b92c1ca0dc7"
+      },
+      {
+        "index": 3,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/next_offset.py"
+        },
+        "resultSha256": "eaf1699f759365c6c4f112e91841f9a4653c9750d5307b494083e6b570e7a339"
+      },
+      {
+        "index": 4,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def next_offset(offset, limit, total):\n    if offset + limit <= total:\n        return offset + limit\n    return None\n",
+    "sourceAfter": "def next_offset(offset, limit, total):\n    if limit <= 0:\n        return None\n    nxt = offset + limit\n    if nxt < total:\n        return nxt\n    return None\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 483,
+        "outputTokens": 145,
+        "totalTokens": 3700,
+        "cacheReadTokens": 3072
+      },
+      {
+        "inputTokens": 157,
+        "outputTokens": 29,
+        "totalTokens": 3770,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 228,
+        "outputTokens": 75,
+        "totalTokens": 3887,
+        "cacheReadTokens": 3584
+      }
+    ],
+    "traceSha256": "181556aa998826f791d942680809ceb994896f016c7e502b062c87a6b78f21cd",
+    "preflightBytes": 633,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "e83521139ee779692ab2f9203b2c66b238183b824919df06202114f469102e36"
+  },
+  {
+    "id": "focused-route-join",
+    "taskId": "route-join",
+    "title": "修复路由拼接",
+    "split": "development",
+    "version": "focused",
+    "policy": {
+      "preflight": true,
+      "contextScope": "failure-closure"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 3,
+    "totalTokens": 11291,
+    "outputTokens": 254,
+    "durationSeconds": 10.402,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/join_route.py",
+          "failures": [
+            {
+              "actual": "api///users",
+              "args": [
+                "api/",
+                "/users"
+              ],
+              "expected": "api/users"
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "0a6fcdcd4d8f05e1ca9edbb54e6a818066b36c6c3fb1673301030a631dc0c80c"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Join the two route parts with exactly one slash at the boundary. Preserve other characters. Empty sides still produce one leading slash.",
+          "files": [
+            {
+              "path": "service/join_route.py",
+              "sha256": "728976116628f82d0a978d22975fbe36a5fde95c65e63afc420bf67e1f6885e2",
+              "source": "def join_route(prefix, path):\n    return prefix + '/' + path\n"
+            }
+          ],
+          "target": "service/join_route.py"
+        },
+        "resultSha256": "370c3184d10a9509988f6c063bdbaaaee2e8c68dd9cbe8c102c6521e439efa2e"
+      },
+      {
+        "index": 3,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/join_route.py"
+        },
+        "resultSha256": "d01a569b8272b3bb7ceea3e725c5eba74d713643bb4e6969d83f2b11e06f2999"
+      },
+      {
+        "index": 4,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def join_route(prefix, path):\n    return prefix + '/' + path\n",
+    "sourceAfter": "def join_route(prefix, path):\n    return prefix.rstrip('/') + '/' + path.lstrip('/')\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 474,
+        "outputTokens": 122,
+        "totalTokens": 3668,
+        "cacheReadTokens": 3072
+      },
+      {
+        "inputTokens": 254,
+        "outputTokens": 29,
+        "totalTokens": 3739,
+        "cacheReadTokens": 3456
+      },
+      {
+        "inputTokens": 197,
+        "outputTokens": 103,
+        "totalTokens": 3884,
+        "cacheReadTokens": 3584
+      }
+    ],
+    "traceSha256": "0c1f6fba1df91ecc88831ee31d410e2b982ff97480130deff2a10476da8ef82d",
+    "preflightBytes": 598,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "4621f2271c73e045b002dedb2159f81841eba632c7bb55c2947ae6e03bb1e6ca"
+  },
+  {
+    "id": "focused-ttl-zero",
+    "taskId": "ttl-zero",
+    "title": "修复零值过期策略",
+    "split": "development",
+    "version": "focused",
+    "policy": {
+      "preflight": true,
+      "contextScope": "failure-closure"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 4,
+    "totalTokens": 15887,
+    "outputTokens": 573,
+    "durationSeconds": 14.068,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/expires_at.py",
+          "failures": [
+            {
+              "actual": null,
+              "args": [
+                100,
+                0
+              ],
+              "expected": 100
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "688929134e4fa9b2bbdc637f4d52472397265f190ea1d158fb75255b9120f27e"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Return None only when ttl is None. Otherwise return now plus max(0, ttl). A zero TTL expires immediately.",
+          "files": [
+            {
+              "path": "service/expires_at.py",
+              "sha256": "8c7510f1f7edd320aeea468e1f2c2f365790567e5eee5eb506c6608e2dd78240",
+              "source": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n"
+            }
+          ],
+          "target": "service/expires_at.py"
+        },
+        "resultSha256": "23940a0fb00a476487c91dccb747a4bd82cd57c5abb05d419779d525f0227134"
+      },
+      {
+        "index": 3,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Return None only when ttl is None. Otherwise return now plus max(0, ttl). A zero TTL expires immediately.",
+          "files": [
+            {
+              "path": "service/expires_at.py",
+              "sha256": "8c7510f1f7edd320aeea468e1f2c2f365790567e5eee5eb506c6608e2dd78240",
+              "source": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n"
+            }
+          ],
+          "target": "service/expires_at.py"
+        },
+        "resultSha256": "23940a0fb00a476487c91dccb747a4bd82cd57c5abb05d419779d525f0227134"
+      },
+      {
+        "index": 4,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/expires_at.py"
+        },
+        "resultSha256": "3c439c03286402fadea1e5d66b0008dbc3d962d54437c53475cb4f129085145a"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n",
+    "sourceAfter": "def expires_at(now, ttl):\n    if ttl is None:\n        return None\n    return now + max(0, ttl)\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 481,
+        "outputTokens": 63,
+        "totalTokens": 3616,
+        "cacheReadTokens": 3072
+      },
+      {
+        "inputTokens": 180,
+        "outputTokens": 164,
+        "totalTokens": 3928,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 258,
+        "outputTokens": 29,
+        "totalTokens": 3999,
+        "cacheReadTokens": 3712
+      },
+      {
+        "inputTokens": 187,
+        "outputTokens": 317,
+        "totalTokens": 4344,
+        "cacheReadTokens": 3840
+      }
+    ],
+    "traceSha256": "a289be42059e9f805d1276aad7b8e27dfe96cc460c0d636862827569748acbe0",
+    "preflightBytes": 564,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "7ad9b036d6d1affb6743f3dd2c21db887a856d715c11d748f34da863358d009b"
+  },
+  {
+    "id": "preflight-page-boundary",
+    "taskId": "page-boundary",
+    "title": "修复分页结束条件",
+    "split": "validation",
+    "version": "preflight",
+    "policy": {
+      "preflight": true,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 3,
+    "totalTokens": 12561,
+    "outputTokens": 307,
+    "durationSeconds": 10.532,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/next_offset.py",
+          "failures": [
+            {
+              "actual": 10,
+              "args": [
+                0,
+                10,
+                10
+              ],
+              "expected": null
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "fe8932eceef49637412c730b4d258111bbd7419bf5789b7481102c910cdbe98b"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "For positive limit, return offset+limit only if it is strictly less than total; otherwise return None. A nonpositive limit returns None.",
+          "files": [
+            {
+              "path": "service/cache.py",
+              "sha256": "f1a9eb02f3eb5a33addabdf2ec38b386632ac7f686748115f2500175ca10f17f",
+              "source": "\"\"\"Bounded in-memory cache maintenance.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_cache():\n    return 'Bounded in-memory cache maintenance.'\n"
+            },
+            {
+              "path": "service/health.py",
+              "sha256": "1b6824c93a1bf38421413d119a054078c59eaf422d25dbc0cf0629da32840a7b",
+              "source": "\"\"\"Health probes for service readiness.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_health():\n    return 'Health probes for service readiness.'\n"
+            },
+            {
+              "path": "service/logging.py",
+              "sha256": "574a58a14dd57baece3e1332aef75065961764acb1f2c1fa99f12c71c5639733",
+              "source": "\"\"\"Structured event formatting and redaction.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_logging():\n    return 'Structured event formatting and redaction.'\n"
+            },
+            {
+              "path": "service/metrics.py",
+              "sha256": "05e9f16e031ad2722cbdb4a17c74b658ea1a2c38b8bcfad3c74c7af06504f180",
+              "source": "\"\"\"Request counters and latency aggregation.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_metrics():\n    return 'Request counters and latency aggregation.'\n"
+            },
+            {
+              "path": "service/next_offset.py",
+              "sha256": "7b7cff85a09e164d08ef9b20f5eb26259da99e947fe09b8a99c8953b95ae4587",
+              "source": "def next_offset(offset, limit, total):\n    if offset + limit <= total:\n        return offset + limit\n    return None\n"
+            }
+          ],
+          "target": "service/next_offset.py"
+        },
+        "resultSha256": "69681705d66c2f19052efc5102919c9ce1587bd47e796594549284498d382dab"
+      },
+      {
+        "index": 3,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/next_offset.py"
+        },
+        "resultSha256": "eaf1699f759365c6c4f112e91841f9a4653c9750d5307b494083e6b570e7a339"
+      },
+      {
+        "index": 4,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def next_offset(offset, limit, total):\n    if offset + limit <= total:\n        return offset + limit\n    return None\n",
+    "sourceAfter": "def next_offset(offset, limit, total):\n    if limit <= 0:\n        return None\n    candidate = offset + limit\n    if candidate < total:\n        return candidate\n    return None\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 867,
+        "outputTokens": 142,
+        "totalTokens": 4081,
+        "cacheReadTokens": 3072
+      },
+      {
+        "inputTokens": 154,
+        "outputTokens": 29,
+        "totalTokens": 4151,
+        "cacheReadTokens": 3968
+      },
+      {
+        "inputTokens": 225,
+        "outputTokens": 136,
+        "totalTokens": 4329,
+        "cacheReadTokens": 3968
+      }
+    ],
+    "traceSha256": "54563c395332571e30109e21138ec27dc352547df30849acb4cb3ee6474d7f8d",
+    "preflightBytes": 1893,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "d1e586231451d10d4b3b2f66ba7eee092ab6c917dc1b25fc7e95c8aa0dda7842"
+  },
+  {
+    "id": "preflight-route-join",
+    "taskId": "route-join",
+    "title": "修复路由拼接",
+    "split": "development",
+    "version": "preflight",
+    "policy": {
+      "preflight": true,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 4,
+    "totalTokens": 17046,
+    "outputTokens": 392,
+    "durationSeconds": 12.768,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/join_route.py",
+          "failures": [
+            {
+              "actual": "api///users",
+              "args": [
+                "api/",
+                "/users"
+              ],
+              "expected": "api/users"
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "0a6fcdcd4d8f05e1ca9edbb54e6a818066b36c6c3fb1673301030a631dc0c80c"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Join the two route parts with exactly one slash at the boundary. Preserve other characters. Empty sides still produce one leading slash.",
+          "files": [
+            {
+              "path": "service/cache.py",
+              "sha256": "f1a9eb02f3eb5a33addabdf2ec38b386632ac7f686748115f2500175ca10f17f",
+              "source": "\"\"\"Bounded in-memory cache maintenance.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_cache():\n    return 'Bounded in-memory cache maintenance.'\n"
+            },
+            {
+              "path": "service/health.py",
+              "sha256": "1b6824c93a1bf38421413d119a054078c59eaf422d25dbc0cf0629da32840a7b",
+              "source": "\"\"\"Health probes for service readiness.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_health():\n    return 'Health probes for service readiness.'\n"
+            },
+            {
+              "path": "service/join_route.py",
+              "sha256": "728976116628f82d0a978d22975fbe36a5fde95c65e63afc420bf67e1f6885e2",
+              "source": "def join_route(prefix, path):\n    return prefix + '/' + path\n"
+            },
+            {
+              "path": "service/logging.py",
+              "sha256": "574a58a14dd57baece3e1332aef75065961764acb1f2c1fa99f12c71c5639733",
+              "source": "\"\"\"Structured event formatting and redaction.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_logging():\n    return 'Structured event formatting and redaction.'\n"
+            },
+            {
+              "path": "service/metrics.py",
+              "sha256": "05e9f16e031ad2722cbdb4a17c74b658ea1a2c38b8bcfad3c74c7af06504f180",
+              "source": "\"\"\"Request counters and latency aggregation.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_metrics():\n    return 'Request counters and latency aggregation.'\n"
+            }
+          ],
+          "target": "service/join_route.py"
+        },
+        "resultSha256": "4cf9228d3dd6ee5430d35badcba21a0c01402e8c0b8606fa5a11144d9f192149"
+      },
+      {
+        "index": 3,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Join the two route parts with exactly one slash at the boundary. Preserve other characters. Empty sides still produce one leading slash.",
+          "files": [
+            {
+              "path": "service/join_route.py",
+              "sha256": "728976116628f82d0a978d22975fbe36a5fde95c65e63afc420bf67e1f6885e2",
+              "source": "def join_route(prefix, path):\n    return prefix + '/' + path\n"
+            }
+          ],
+          "target": "service/join_route.py"
+        },
+        "resultSha256": "370c3184d10a9509988f6c063bdbaaaee2e8c68dd9cbe8c102c6521e439efa2e"
+      },
+      {
+        "index": 4,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/join_route.py"
+        },
+        "resultSha256": "d01a569b8272b3bb7ceea3e725c5eba74d713643bb4e6969d83f2b11e06f2999"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def join_route(prefix, path):\n    return prefix + '/' + path\n",
+    "sourceAfter": "def join_route(prefix, path):\n    return prefix.rstrip('/') + '/' + path.lstrip('/')\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 858,
+        "outputTokens": 47,
+        "totalTokens": 3977,
+        "cacheReadTokens": 3072
+      },
+      {
+        "inputTokens": 145,
+        "outputTokens": 122,
+        "totalTokens": 4235,
+        "cacheReadTokens": 3968
+      },
+      {
+        "inputTokens": 181,
+        "outputTokens": 29,
+        "totalTokens": 4306,
+        "cacheReadTokens": 4096
+      },
+      {
+        "inputTokens": 238,
+        "outputTokens": 194,
+        "totalTokens": 4528,
+        "cacheReadTokens": 4096
+      }
+    ],
+    "traceSha256": "5d87908108052f5b38f22c53603471ddec77c571732eab0308c5868b9427fc09",
+    "preflightBytes": 1858,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "620c65318431697a5de816ae6b8038144bf2f2ef3951927e28c78ba645fd7b3a"
+  },
+  {
+    "id": "preflight-ttl-zero",
+    "taskId": "ttl-zero",
+    "title": "修复零值过期策略",
+    "split": "development",
+    "version": "preflight",
+    "policy": {
+      "preflight": true,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 4,
+    "totalTokens": 17404,
+    "outputTokens": 530,
+    "durationSeconds": 12.86,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/expires_at.py",
+          "failures": [
+            {
+              "actual": null,
+              "args": [
+                100,
+                0
+              ],
+              "expected": 100
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "688929134e4fa9b2bbdc637f4d52472397265f190ea1d158fb75255b9120f27e"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Return None only when ttl is None. Otherwise return now plus max(0, ttl). A zero TTL expires immediately.",
+          "files": [
+            {
+              "path": "service/cache.py",
+              "sha256": "f1a9eb02f3eb5a33addabdf2ec38b386632ac7f686748115f2500175ca10f17f",
+              "source": "\"\"\"Bounded in-memory cache maintenance.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_cache():\n    return 'Bounded in-memory cache maintenance.'\n"
+            },
+            {
+              "path": "service/expires_at.py",
+              "sha256": "8c7510f1f7edd320aeea468e1f2c2f365790567e5eee5eb506c6608e2dd78240",
+              "source": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n"
+            },
+            {
+              "path": "service/health.py",
+              "sha256": "1b6824c93a1bf38421413d119a054078c59eaf422d25dbc0cf0629da32840a7b",
+              "source": "\"\"\"Health probes for service readiness.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_health():\n    return 'Health probes for service readiness.'\n"
+            },
+            {
+              "path": "service/logging.py",
+              "sha256": "574a58a14dd57baece3e1332aef75065961764acb1f2c1fa99f12c71c5639733",
+              "source": "\"\"\"Structured event formatting and redaction.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_logging():\n    return 'Structured event formatting and redaction.'\n"
+            },
+            {
+              "path": "service/metrics.py",
+              "sha256": "05e9f16e031ad2722cbdb4a17c74b658ea1a2c38b8bcfad3c74c7af06504f180",
+              "source": "\"\"\"Request counters and latency aggregation.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_metrics():\n    return 'Request counters and latency aggregation.'\n"
+            }
+          ],
+          "target": "service/expires_at.py"
+        },
+        "resultSha256": "5c2adee1411191f5d06092238ebfe5ad77fe06a1ba9e3e5a88014ec0fa210e47"
+      },
+      {
+        "index": 3,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Return None only when ttl is None. Otherwise return now plus max(0, ttl). A zero TTL expires immediately.",
+          "files": [
+            {
+              "path": "service/expires_at.py",
+              "sha256": "8c7510f1f7edd320aeea468e1f2c2f365790567e5eee5eb506c6608e2dd78240",
+              "source": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n"
+            }
+          ],
+          "target": "service/expires_at.py"
+        },
+        "resultSha256": "23940a0fb00a476487c91dccb747a4bd82cd57c5abb05d419779d525f0227134"
+      },
+      {
+        "index": 4,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/expires_at.py"
+        },
+        "resultSha256": "3c439c03286402fadea1e5d66b0008dbc3d962d54437c53475cb4f129085145a"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n",
+    "sourceAfter": "def expires_at(now, ttl):\n    if ttl is None:\n        return None\n    return now + max(0, ttl)\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 865,
+        "outputTokens": 63,
+        "totalTokens": 4000,
+        "cacheReadTokens": 3072
+      },
+      {
+        "inputTokens": 180,
+        "outputTokens": 176,
+        "totalTokens": 4324,
+        "cacheReadTokens": 3968
+      },
+      {
+        "inputTokens": 142,
+        "outputTokens": 29,
+        "totalTokens": 4395,
+        "cacheReadTokens": 4224
+      },
+      {
+        "inputTokens": 199,
+        "outputTokens": 262,
+        "totalTokens": 4685,
+        "cacheReadTokens": 4224
+      }
+    ],
+    "traceSha256": "8311b163be0fdf82f687b646d4ae4192ad4c2acf0850ea6efbfcee9d174410b7",
+    "preflightBytes": 1824,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "d9e9263fd912683f3b2956febaab1d0f564496594d498ab0e31a20bfc1a85dbc"
+  },
+  {
+    "id": "seed-backoff-cap",
+    "taskId": "backoff-cap",
+    "title": "修复重试退避上限",
+    "split": "test",
+    "version": "seed",
+    "policy": {
+      "preflight": false,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "artifactPassed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 4,
+    "totalTokens": 14823,
+    "outputTokens": 378,
+    "durationSeconds": 12.324,
+    "operations": [
+      {
+        "index": 1,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Return min(cap, base * 2**max(0, attempt)). Attempt zero uses base; negative attempts are clamped to zero.",
+          "files": [
+            {
+              "path": "service/retry_delay.py",
+              "sha256": "cd7e5810d2cea865528f150da83b6e8729e820ed988c12c2513490e2c37f1efc",
+              "source": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n"
+            }
+          ],
+          "target": "service/retry_delay.py"
+        },
+        "resultSha256": "a92ab7b8bf31abc4510d3126da0cfa139e7316c69598dd67e123b70c57e13d85"
+      },
+      {
+        "index": 2,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/retry_delay.py"
+        },
+        "resultSha256": "69f71a89f6a4aec975c28b6130bf150e998fef20e48be4d15addc4eab5d5d55a"
+      },
+      {
+        "index": 3,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 3,
+    "sourceBefore": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n",
+    "sourceAfter": "def retry_delay(attempt, base, cap):\n    return min(cap, base * (2 ** max(0, attempt)))\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 157,
+        "outputTokens": 57,
+        "totalTokens": 3414,
+        "cacheReadTokens": 3200
+      },
+      {
+        "inputTokens": 231,
+        "outputTokens": 127,
+        "totalTokens": 3686,
+        "cacheReadTokens": 3328
+      },
+      {
+        "inputTokens": 145,
+        "outputTokens": 29,
+        "totalTokens": 3758,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 216,
+        "outputTokens": 165,
+        "totalTokens": 3965,
+        "cacheReadTokens": 3584
+      }
+    ],
+    "traceSha256": "9c555f75e1806d307bcf0522173bdf3be4cdd17cdf10314031fe8f7bb171c6cb",
+    "preflightBytes": 0,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "182d27636203dfdf9a3d0adb2c8f3f3baabe5c65066a51551ed63deb6a81368f"
+  },
+  {
+    "id": "seed-ordered-tags",
+    "taskId": "ordered-tags",
+    "title": "修复标签去重顺序",
+    "split": "test",
+    "version": "seed",
+    "policy": {
+      "preflight": false,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 5,
+    "totalTokens": 20221,
+    "outputTokens": 486,
+    "durationSeconds": 14.314,
+    "operations": [
+      {
+        "index": 1,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Strip whitespace, drop empty strings, and keep only the first occurrence of each case-sensitive tag in original order.",
+          "files": [
+            {
+              "path": "service/unique_tags.py",
+              "sha256": "2fba7ab7a6b9d42e047d8cc629fe660c0e4d33cf6e30afeaa8dad06a607792f8",
+              "source": "def unique_tags(tags):\n    return sorted(set(tags))\n"
+            }
+          ],
+          "target": "service/unique_tags.py"
+        },
+        "resultSha256": "ebcb6b48b5c0652197e43dbf602e243f69d47c682cc323055d3456a39f0270fd"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Strip whitespace, drop empty strings, and keep only the first occurrence of each case-sensitive tag in original order.",
+          "files": [
+            {
+              "path": "service/cache.py",
+              "sha256": "f1a9eb02f3eb5a33addabdf2ec38b386632ac7f686748115f2500175ca10f17f",
+              "source": "\"\"\"Bounded in-memory cache maintenance.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_cache():\n    return 'Bounded in-memory cache maintenance.'\n"
+            },
+            {
+              "path": "service/health.py",
+              "sha256": "1b6824c93a1bf38421413d119a054078c59eaf422d25dbc0cf0629da32840a7b",
+              "source": "\"\"\"Health probes for service readiness.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_health():\n    return 'Health probes for service readiness.'\n"
+            },
+            {
+              "path": "service/logging.py",
+              "sha256": "574a58a14dd57baece3e1332aef75065961764acb1f2c1fa99f12c71c5639733",
+              "source": "\"\"\"Structured event formatting and redaction.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_logging():\n    return 'Structured event formatting and redaction.'\n"
+            },
+            {
+              "path": "service/metrics.py",
+              "sha256": "05e9f16e031ad2722cbdb4a17c74b658ea1a2c38b8bcfad3c74c7af06504f180",
+              "source": "\"\"\"Request counters and latency aggregation.\nKeep this independent utility unchanged during feature repairs.\n\"\"\"\ndef describe_metrics():\n    return 'Request counters and latency aggregation.'\n"
+            },
+            {
+              "path": "service/unique_tags.py",
+              "sha256": "2fba7ab7a6b9d42e047d8cc629fe660c0e4d33cf6e30afeaa8dad06a607792f8",
+              "source": "def unique_tags(tags):\n    return sorted(set(tags))\n"
+            }
+          ],
+          "target": "service/unique_tags.py"
+        },
+        "resultSha256": "304f8b104957146151b4541ed4338e5a5fcc5f208f4ab694314d60cf9dc8f3d1"
+      },
+      {
+        "index": 3,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/unique_tags.py"
+        },
+        "resultSha256": "6ff1261fb46103b2d5e77e5140d4fec1a5ee8462fdeb3d9e3eb884cb6b80b5d5"
+      },
+      {
+        "index": 4,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def unique_tags(tags):\n    return sorted(set(tags))\n",
+    "sourceAfter": "def unique_tags(tags):\n    seen = set()\n    result = []\n    for tag in tags:\n        tag = tag.strip()\n        if not tag or tag in seen:\n            continue\n        seen.add(tag)\n        result.append(tag)\n    return result\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 408,
+        "outputTokens": 59,
+        "totalTokens": 3411,
+        "cacheReadTokens": 2944
+      },
+      {
+        "inputTokens": 214,
+        "outputTokens": 46,
+        "totalTokens": 3588,
+        "cacheReadTokens": 3328
+      },
+      {
+        "inputTokens": 538,
+        "outputTokens": 161,
+        "totalTokens": 4283,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 228,
+        "outputTokens": 29,
+        "totalTokens": 4353,
+        "cacheReadTokens": 4096
+      },
+      {
+        "inputTokens": 171,
+        "outputTokens": 191,
+        "totalTokens": 4586,
+        "cacheReadTokens": 4224
+      }
+    ],
+    "traceSha256": "9778e69795df51f134e554507d349688408585f14ea1db013e2cfe10ff1a11e0",
+    "preflightBytes": 0,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "15d493ae6ef0190957f8c520e03ef925de33a1d871dc5d595cd28f8f030f7074"
+  },
+  {
+    "id": "seed-page-boundary",
+    "taskId": "page-boundary",
+    "title": "修复分页结束条件",
+    "split": "validation",
+    "version": "seed",
+    "policy": {
+      "preflight": false,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 4,
+    "totalTokens": 14848,
+    "outputTokens": 359,
+    "durationSeconds": 12.275,
+    "operations": [
+      {
+        "index": 1,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "For positive limit, return offset+limit only if it is strictly less than total; otherwise return None. A nonpositive limit returns None.",
+          "files": [
+            {
+              "path": "service/next_offset.py",
+              "sha256": "7b7cff85a09e164d08ef9b20f5eb26259da99e947fe09b8a99c8953b95ae4587",
+              "source": "def next_offset(offset, limit, total):\n    if offset + limit <= total:\n        return offset + limit\n    return None\n"
+            }
+          ],
+          "target": "service/next_offset.py"
+        },
+        "resultSha256": "6f42d2dc1554dd568716d2cfed5fbbb3ad81e9f2acfd731819589b92c1ca0dc7"
+      },
+      {
+        "index": 2,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/next_offset.py"
+        },
+        "resultSha256": "eaf1699f759365c6c4f112e91841f9a4653c9750d5307b494083e6b570e7a339"
+      },
+      {
+        "index": 3,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 3,
+    "sourceBefore": "def next_offset(offset, limit, total):\n    if offset + limit <= total:\n        return offset + limit\n    return None\n",
+    "sourceAfter": "def next_offset(offset, limit, total):\n    if limit <= 0:\n        return None\n    nxt = offset + limit\n    if nxt < total:\n        return nxt\n    return None\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 410,
+        "outputTokens": 60,
+        "totalTokens": 3414,
+        "cacheReadTokens": 2944
+      },
+      {
+        "inputTokens": 236,
+        "outputTokens": 145,
+        "totalTokens": 3709,
+        "cacheReadTokens": 3328
+      },
+      {
+        "inputTokens": 166,
+        "outputTokens": 29,
+        "totalTokens": 3779,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 237,
+        "outputTokens": 125,
+        "totalTokens": 3946,
+        "cacheReadTokens": 3584
+      }
+    ],
+    "traceSha256": "7d19c48721443cb008b7b132e21cb2a090da42e424fc11f448b8cccc5020c481",
+    "preflightBytes": 0,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "d6fbf1bc5af546f897a11ed2db8a736e389238f1de07b7f6caea6fa064abc606"
+  },
+  {
+    "id": "seed-route-join",
+    "taskId": "route-join",
+    "title": "修复路由拼接",
+    "split": "development",
+    "version": "seed",
+    "policy": {
+      "preflight": false,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 5,
+    "totalTokens": 18778,
+    "outputTokens": 454,
+    "durationSeconds": 14.986,
+    "operations": [
+      {
+        "index": 1,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Join the two route parts with exactly one slash at the boundary. Preserve other characters. Empty sides still produce one leading slash.",
+          "files": [
+            {
+              "path": "service/join_route.py",
+              "sha256": "728976116628f82d0a978d22975fbe36a5fde95c65e63afc420bf67e1f6885e2",
+              "source": "def join_route(prefix, path):\n    return prefix + '/' + path\n"
+            }
+          ],
+          "target": "service/join_route.py"
+        },
+        "resultSha256": "370c3184d10a9509988f6c063bdbaaaee2e8c68dd9cbe8c102c6521e439efa2e"
+      },
+      {
+        "index": 2,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/join_route.py",
+          "failures": [
+            {
+              "actual": "api///users",
+              "args": [
+                "api/",
+                "/users"
+              ],
+              "expected": "api/users"
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "0a6fcdcd4d8f05e1ca9edbb54e6a818066b36c6c3fb1673301030a631dc0c80c"
+      },
+      {
+        "index": 3,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/join_route.py"
+        },
+        "resultSha256": "d01a569b8272b3bb7ceea3e725c5eba74d713643bb4e6969d83f2b11e06f2999"
+      },
+      {
+        "index": 4,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def join_route(prefix, path):\n    return prefix + '/' + path\n",
+    "sourceAfter": "def join_route(prefix, path):\n    prefix = '' if prefix is None else str(prefix)\n    path = '' if path is None else str(path)\n    return prefix.rstrip('/') + '/' + path.lstrip('/')\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 3353,
+        "outputTokens": 57,
+        "totalTokens": 3410
+      },
+      {
+        "inputTokens": 218,
+        "outputTokens": 29,
+        "totalTokens": 3575,
+        "cacheReadTokens": 3328
+      },
+      {
+        "inputTokens": 194,
+        "outputTokens": 160,
+        "totalTokens": 3810,
+        "cacheReadTokens": 3456
+      },
+      {
+        "inputTokens": 140,
+        "outputTokens": 29,
+        "totalTokens": 3881,
+        "cacheReadTokens": 3712
+      },
+      {
+        "inputTokens": 211,
+        "outputTokens": 179,
+        "totalTokens": 4102,
+        "cacheReadTokens": 3712
+      }
+    ],
+    "traceSha256": "5d259b6fc9edfe0389f1653c27cb267ababa5826b3ab16775c7b250bee51b3e8",
+    "preflightBytes": 0,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "3e38610f15cb047c95b6f5d6e04e09221e4a2f136fc4a2cc826efac2b9949eeb"
+  },
+  {
+    "id": "seed-ttl-zero",
+    "taskId": "ttl-zero",
+    "title": "修复零值过期策略",
+    "split": "development",
+    "version": "seed",
+    "policy": {
+      "preflight": false,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 4,
+    "totalTokens": 14997,
+    "outputTokens": 471,
+    "durationSeconds": 12.805,
+    "operations": [
+      {
+        "index": 1,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Return None only when ttl is None. Otherwise return now plus max(0, ttl). A zero TTL expires immediately.",
+          "files": [
+            {
+              "path": "service/expires_at.py",
+              "sha256": "8c7510f1f7edd320aeea468e1f2c2f365790567e5eee5eb506c6608e2dd78240",
+              "source": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n"
+            }
+          ],
+          "target": "service/expires_at.py"
+        },
+        "resultSha256": "23940a0fb00a476487c91dccb747a4bd82cd57c5abb05d419779d525f0227134"
+      },
+      {
+        "index": 2,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/expires_at.py"
+        },
+        "resultSha256": "3c439c03286402fadea1e5d66b0008dbc3d962d54437c53475cb4f129085145a"
+      },
+      {
+        "index": 3,
+        "name": "run_checks",
+        "origin": "actor",
+        "result": {
+          "checks": 2,
+          "failingModule": null,
+          "failures": [],
+          "passed": true,
+          "passedChecks": 2
+        },
+        "resultSha256": "40ea093ef18f3e233faa247353c6261ccba70b06c5c335f4fa18a2dea700f267"
+      }
+    ],
+    "toolOperations": 3,
+    "sourceBefore": "def expires_at(now, ttl):\n    if not ttl:\n        return None\n    return now + ttl\n",
+    "sourceAfter": "def expires_at(now, ttl):\n    if ttl is None:\n        return None\n    return now + max(0, ttl)\n",
+    "finishReason": "completed",
+    "usage": [
+      {
+        "inputTokens": 411,
+        "outputTokens": 59,
+        "totalTokens": 3414,
+        "cacheReadTokens": 2944
+      },
+      {
+        "inputTokens": 234,
+        "outputTokens": 165,
+        "totalTokens": 3727,
+        "cacheReadTokens": 3328
+      },
+      {
+        "inputTokens": 185,
+        "outputTokens": 29,
+        "totalTokens": 3798,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 256,
+        "outputTokens": 218,
+        "totalTokens": 4058,
+        "cacheReadTokens": 3584
+      }
+    ],
+    "traceSha256": "068fe96ad896f3267c7a85ed67d8a3d5d47d2b70df5de7197678eb66b7c0fe27",
+    "preflightBytes": 0,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "c8c8d89134529e39b8c09bb26ff16cb1387a7a72919259725ef508c14dda7ad3"
+  }
+]

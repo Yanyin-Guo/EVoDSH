@@ -1,0 +1,17 @@
+.venv/
+.evodsh/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+node_modules/
+dist/
+build/
+coverage/
+.upstream/
+packages/*/lib/
+media/.work/
+*.zip

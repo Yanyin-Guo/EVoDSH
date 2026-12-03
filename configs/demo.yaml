@@ -1,0 +1,19 @@
+schema_version: 1
+backend: demo
+optimizer: deterministic-demo
+run_id: demo
+rounds: 3
+candidates_per_round: 2
+seed: 42
+budget:
+  max_trials: 128
+  max_tokens: 100000
+  tokens_per_trial: 1000
+selection:
+  noise_floor: 0.01
+  min_pairs: 8
+  max_token_ratio: 1.3
+model:
+  provider: deterministic-fixture
+  name: frozen-demo-v1
+suite: smoke-v1

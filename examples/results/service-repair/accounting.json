@@ -1,0 +1,15 @@
+{
+  "requests": 58,
+  "estimatedUsd": "0.014945196",
+  "pricing": "peak list-price estimate; provider billing may differ",
+  "includes": "baseline, optimization, held-out evaluation, interrupted attempts and reruns",
+  "interruptedTrials": [
+    "focused-backoff-cap",
+    "focused-ordered-tags",
+    "seed-backoff-cap"
+  ],
+  "retryReason": "Gateway conservative reservation stopped three trials before completion; complete reruns replace them in task comparisons. Their API costs remain in the ledger.",
+  "comparison": "Only completed actor runs enter the paired held-out comparison.",
+  "reportSha256": "8e16af87c18535ce5846e5536b3a2a66738c6494016a527f14d1636cd498e7bd",
+  "receiptsSha256": "6e81f050bef7595f4e0d2add7996848cc92e75b49ba7f71ca83c739ae3bc3467"
+}

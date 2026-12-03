@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://evodsh.local/schemas/candidate.schema.json",
+  "title": "EvolutionCandidate",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "candidateId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parentVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetModule": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hypothesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "patchRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "changedPaths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "dependencyIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "evaluationPlanId": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "candidateId",
+    "parentVersion",
+    "targetModule",
+    "hypothesis",
+    "evidenceIds",
+    "patchRef",
+    "changedPaths",
+    "dependencyIds",
+    "evaluationPlanId"
+  ]
+}

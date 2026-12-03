@@ -1,0 +1,50 @@
+{
+  "name": "evodsh-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "scripts": {
+    "contracts:check": "python3 scripts/generate_contracts.py --check",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "test": "node --experimental-strip-types --test tests/runtime.test.ts",
+    "test:integration": "node --test tests/dsh-integration.test.mjs",
+    "build:evolution-ui": "node scripts/build-evolution-ui.mjs",
+    "test:native-ui": "node --test tests/native-ui.test.mjs",
+    "web:evodsh": "node scripts/dsh-local.mjs web --patch profiles/evodsh-web.cordis.yml --host 127.0.0.1 --port 5080 --no-open",
+    "setup:web": "node scripts/setup-web.mjs",
+    "showcase:import": "python scripts/import_showcase.py",
+    "showcase:record": "node scripts/record_showcase.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.6",
+    "esbuild": "0.27.0",
+    "playwright": "1.48.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@deepseek-ai/cordis": "4.2.0-alpha.2",
+    "@deepseek-ai/cordis-plugin-loader": "1.2.0-alpha.2",
+    "@deepseek-ai/dsh-client-connection": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-chat": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-layout": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-renderer": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-sidebar": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-experimental-client-ui-stats": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-sdk-client": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-session": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-session-projection": "0.2.3-alpha.3",
+    "@deepseek-ai/dsh-system-prompt": "0.2.3-alpha.3",
+    "@deepseek-ai/schemastery": "3.20.0-alpha.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "description": "EVoDSH: an evidence-guided recursive self-improvement harness for agent workflows"
+}

@@ -1,0 +1,2 @@
+# Optional: only needed to regenerate the narrated introduction.
+edge-tts==7.2.3

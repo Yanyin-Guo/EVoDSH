@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "retrieveEvidence": false,
+  "requireVerification": false,
+  "maxToolRetries": 1,
+  "contextBudget": 1024
+}

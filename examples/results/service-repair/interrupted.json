@@ -1,0 +1,303 @@
+[
+  {
+    "id": "focused-backoff-cap",
+    "taskId": "backoff-cap",
+    "title": "修复重试退避上限",
+    "split": "test",
+    "version": "focused",
+    "policy": {
+      "preflight": true,
+      "contextScope": "failure-closure"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 1,
+    "totalTokens": 3691,
+    "outputTokens": 136,
+    "durationSeconds": 7.313,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/retry_delay.py",
+          "failures": [
+            {
+              "actual": 32,
+              "args": [
+                4,
+                2,
+                10
+              ],
+              "expected": 10
+            }
+          ],
+          "passed": false,
+          "passedChecks": 1
+        },
+        "resultSha256": "3f2ec26ae7a23a92f21685dd82dafbd099f21212c663656e7422effa6e75600e"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Return min(cap, base * 2**max(0, attempt)). Attempt zero uses base; negative attempts are clamped to zero.",
+          "files": [
+            {
+              "path": "service/retry_delay.py",
+              "sha256": "cd7e5810d2cea865528f150da83b6e8729e820ed988c12c2513490e2c37f1efc",
+              "source": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n"
+            }
+          ],
+          "target": "service/retry_delay.py"
+        },
+        "resultSha256": "a92ab7b8bf31abc4510d3126da0cfa139e7316c69598dd67e123b70c57e13d85"
+      },
+      {
+        "index": 3,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/retry_delay.py"
+        },
+        "resultSha256": "69f71a89f6a4aec975c28b6130bf150e998fef20e48be4d15addc4eab5d5d55a"
+      }
+    ],
+    "toolOperations": 3,
+    "sourceBefore": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n",
+    "sourceAfter": "def retry_delay(attempt, base, cap):\n    return min(cap, base * 2 ** max(0, attempt))\n",
+    "finishReason": "error",
+    "usage": [
+      {
+        "inputTokens": 483,
+        "outputTokens": 136,
+        "totalTokens": 3691,
+        "cacheReadTokens": 3072
+      }
+    ],
+    "traceSha256": "fc36c4239f926d7140e62e3e14a7ebd0b086b276174164b9cdce55e413050403",
+    "preflightBytes": 551,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "cd7275a4e7378f0de5e4e173c44f5f8fd4d321e4198d75bd7d327fee3853350d"
+  },
+  {
+    "id": "focused-ordered-tags",
+    "taskId": "ordered-tags",
+    "title": "修复标签去重顺序",
+    "split": "test",
+    "version": "focused",
+    "policy": {
+      "preflight": true,
+      "contextScope": "failure-closure"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 3,
+    "totalTokens": 11493,
+    "outputTokens": 234,
+    "durationSeconds": 10.571,
+    "operations": [
+      {
+        "index": 1,
+        "name": "run_checks",
+        "origin": "workflow",
+        "result": {
+          "checks": 2,
+          "failingModule": "service/unique_tags.py",
+          "failures": [
+            {
+              "actual": [
+                "a",
+                "b"
+              ],
+              "args": [
+                [
+                  "b",
+                  "a",
+                  "b"
+                ]
+              ],
+              "expected": [
+                "b",
+                "a"
+              ]
+            },
+            {
+              "actual": [
+                "",
+                " a ",
+                "a"
+              ],
+              "args": [
+                [
+                  " a ",
+                  "",
+                  "a"
+                ]
+              ],
+              "expected": [
+                "a"
+              ]
+            }
+          ],
+          "passed": false,
+          "passedChecks": 0
+        },
+        "resultSha256": "a9f2dbc14ef53307883e1e9eb9012cf37bf4e37e663f0110a47cee47fb9e237c"
+      },
+      {
+        "index": 2,
+        "name": "read_sources",
+        "origin": "workflow",
+        "result": {
+          "contract": "Strip whitespace, drop empty strings, and keep only the first occurrence of each case-sensitive tag in original order.",
+          "files": [
+            {
+              "path": "service/unique_tags.py",
+              "sha256": "2fba7ab7a6b9d42e047d8cc629fe660c0e4d33cf6e30afeaa8dad06a607792f8",
+              "source": "def unique_tags(tags):\n    return sorted(set(tags))\n"
+            }
+          ],
+          "target": "service/unique_tags.py"
+        },
+        "resultSha256": "ebcb6b48b5c0652197e43dbf602e243f69d47c682cc323055d3456a39f0270fd"
+      },
+      {
+        "index": 3,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Strip whitespace, drop empty strings, and keep only the first occurrence of each case-sensitive tag in original order.",
+          "files": [
+            {
+              "path": "service/unique_tags.py",
+              "sha256": "2fba7ab7a6b9d42e047d8cc629fe660c0e4d33cf6e30afeaa8dad06a607792f8",
+              "source": "def unique_tags(tags):\n    return sorted(set(tags))\n"
+            }
+          ],
+          "target": "service/unique_tags.py"
+        },
+        "resultSha256": "ebcb6b48b5c0652197e43dbf602e243f69d47c682cc323055d3456a39f0270fd"
+      },
+      {
+        "index": 4,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/unique_tags.py"
+        },
+        "resultSha256": "6ff1261fb46103b2d5e77e5140d4fec1a5ee8462fdeb3d9e3eb884cb6b80b5d5"
+      }
+    ],
+    "toolOperations": 4,
+    "sourceBefore": "def unique_tags(tags):\n    return sorted(set(tags))\n",
+    "sourceAfter": "def unique_tags(tags):\n    seen = set()\n    result = []\n    for tag in tags:\n        normalized = tag.strip()\n        if not normalized or normalized in seen:\n            continue\n        seen.add(normalized)\n        result.append(normalized)\n    return result\n",
+    "finishReason": "error",
+    "usage": [
+      {
+        "inputTokens": 496,
+        "outputTokens": 47,
+        "totalTokens": 3615,
+        "cacheReadTokens": 3072
+      },
+      {
+        "inputTokens": 162,
+        "outputTokens": 158,
+        "totalTokens": 3904,
+        "cacheReadTokens": 3584
+      },
+      {
+        "inputTokens": 233,
+        "outputTokens": 29,
+        "totalTokens": 3974,
+        "cacheReadTokens": 3712
+      }
+    ],
+    "traceSha256": "04e50c15c468048d752a2d9b6dbbe8b1a8c008f8be86573ba26c67653eac004a",
+    "preflightBytes": 633,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "78f36d0472e4894685d417cc099cce3dbc68bbf69baa5ddd20aff5c17562ba0a"
+  },
+  {
+    "id": "seed-backoff-cap",
+    "taskId": "backoff-cap",
+    "title": "修复重试退避上限",
+    "split": "test",
+    "version": "seed",
+    "policy": {
+      "preflight": false,
+      "contextScope": "workspace"
+    },
+    "passed": true,
+    "checks": 5,
+    "passedChecks": 5,
+    "modelCalls": 2,
+    "totalTokens": 7130,
+    "outputTokens": 207,
+    "durationSeconds": 8.706,
+    "operations": [
+      {
+        "index": 1,
+        "name": "read_sources",
+        "origin": "actor",
+        "result": {
+          "contract": "Return min(cap, base * 2**max(0, attempt)). Attempt zero uses base; negative attempts are clamped to zero.",
+          "files": [
+            {
+              "path": "service/retry_delay.py",
+              "sha256": "cd7e5810d2cea865528f150da83b6e8729e820ed988c12c2513490e2c37f1efc",
+              "source": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n"
+            }
+          ],
+          "target": "service/retry_delay.py"
+        },
+        "resultSha256": "a92ab7b8bf31abc4510d3126da0cfa139e7316c69598dd67e123b70c57e13d85"
+      },
+      {
+        "index": 2,
+        "name": "apply_fix",
+        "origin": "actor",
+        "result": {
+          "applied": true,
+          "next": "Run checks and then finish with DONE.",
+          "path": "service/retry_delay.py"
+        },
+        "resultSha256": "69f71a89f6a4aec975c28b6130bf150e998fef20e48be4d15addc4eab5d5d55a"
+      }
+    ],
+    "toolOperations": 2,
+    "sourceBefore": "def retry_delay(attempt, base, cap):\n    return base * (2 ** attempt)\n",
+    "sourceAfter": "def retry_delay(attempt, base, cap):\n    return min(cap, base * (2 ** max(0, attempt)))\n",
+    "finishReason": "error",
+    "usage": [
+      {
+        "inputTokens": 413,
+        "outputTokens": 64,
+        "totalTokens": 3421,
+        "cacheReadTokens": 2944
+      },
+      {
+        "inputTokens": 238,
+        "outputTokens": 143,
+        "totalTokens": 3709,
+        "cacheReadTokens": 3328
+      }
+    ],
+    "traceSha256": "1268214cce977f2019870626c10da92a413e0a21c832f8a45611717834cca3da",
+    "preflightBytes": 0,
+    "model": "deepseek-flash",
+    "runtime": "native-dsh-sdk",
+    "receiptSha256": "a9b150a347d5139329e985e027233a7cbdae157cfe3a15faf9b3594bc12d22f5"
+  }
+]

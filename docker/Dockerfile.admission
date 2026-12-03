@@ -1,0 +1,10 @@
+# Supply an audited, digest-pinned runtime image with DSH packages ALREADY installed.
+# No installer and no dependency download runs during candidate admission.
+ARG RUNTIME_IMAGE
+FROM ${RUNTIME_IMAGE}
+USER root
+COPY scripts/loader-probe.mjs /opt/evodsh/loader-probe.mjs
+USER 65532:65532
+WORKDIR /candidate
+# Installed @deepseek-ai packages must resolve from /opt/evodsh/node_modules.
+ENTRYPOINT []

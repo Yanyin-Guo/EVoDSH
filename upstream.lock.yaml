@@ -1,0 +1,251 @@
+schema_version: 1
+verified_date: '2026-12-01'
+sources:
+  dsh:
+    repository: https://github.com/deepseek-ai/deepseek-harness.git
+    commit: 841f76d3c51966375ebed9b25512ebce4ac02079
+    directory: deepseek-harness
+    license: MIT
+    usage: interface-and-mechanism-reference; no upstream runtime vendored
+    inspected_files:
+    - path: LICENSE
+      sha256: ebb4f09972aee8608be255debaf78451a68e95c290f55c240dec2ecfa16ea6be
+    - path: docs/cookbook/extension-cookbook.md
+      sha256: bc1893d4a4128314768d319ff15f9ba01d2f8d4506d22655c164443d9d522a76
+    - path: package.json
+      sha256: e6c8b4752c493e220c104d08468385e344ee424e2a66b6770145875fcb9cde0c
+    - path: packages/core/agent/src/index.ts
+      sha256: 17c18a8c1a5d15f6e3993c26bd69b18ea84d769ad8dd8a2be276fe436648e13e
+    - path: packages/core/session/package.json
+      sha256: 4d2389b4c3e08b19cfff4d3df7135ef90b06ae3aaabf7fb6a0fd71cebd14dda5
+    - path: packages/core/session/src/index.ts
+      sha256: a05b09d3aa9ee9104118931621526677cfdea76648208eadb75d4f98641fbaae
+    - path: packages/core/session/src/types.ts
+      sha256: 472cb66f8b40847cad4a37c7678094c7e2ef6141749d3c302f450137a603a218
+    - path: packages/core/system-prompt/package.json
+      sha256: 4c1a49c6e97618b66a513ceac21c428ea4eb891169c94645724cbb7b97137a9a
+    - path: packages/core/system-prompt/src/index.ts
+      sha256: a925813cae3cafc135f5086995d94d41e28562b7d9020d22e8de01dcf12c7f35
+    - path: packages/sdk/client/README.md
+      sha256: 92398ca95e99d50bd01f48cd59bf2b5c2800979f3d864eed24338e1bcd649a2a
+    - path: packages/sdk/client/package.json
+      sha256: 5d141cfc0701d06013b9ed442efdf1188492d25c592492b5cdb071f76d1e9932
+    - path: packages/sdk/client/src/types.ts
+      sha256: 2313605a3f2f2bcf0e3a6547d1593ded64ee9be478e6c63b7ce1ab99435a76f8
+    - path: packages/session/session-telemetry/src/index.ts
+      sha256: 96f2e1dd7fa7f6cbd4f79cc302b734ddebc08583945a815fa9f183887e7e8ace
+    - path: vendor/cordis/package.json
+      sha256: 754c44802cd03ca3ca7a4f9029a7e4d6122b4aeea24f6beedadd3b13ccea34ea
+    - path: docs/cookbook/adding-a-package.md
+      sha256: 614c192adf09b5ac239621e94bdac56641f9a820234bd7794cccb8afdda6753e
+    - path: packages/client/ui-schedule/src/client/index.ts
+      sha256: 2d8a662f9d75af1235befbf9845de4017b84333ed03ce62976ec82dc8275a22e
+    - path: packages/client/ui-schedule/src/index.ts
+      sha256: 3551b7d7821a35c5a8d52babcf1d2261554580b3614d1316942b8e1e5b7fb2d1
+    - path: packages/client/ui-skill/src/client/index.ts
+      sha256: c99c6d28b23f6ab23a9434a4d096acf32381f37f9cae2869dde5a2605367bc84
+    - path: packages/client/ui-slots/README.md
+      sha256: 608d4fdd08c74aafb6c0170645431477ad043e49ba737152e82ce629eaaf0360
+    - path: packages/client/ui-trajectory/src/client/index.ts
+      sha256: 1835d689464f30fc45f05c89ef620b3b7709c09a2ab2c5ec13e5b8b65c242ff1
+    - path: packages/client/web/package.json
+      sha256: 861884162d89106e7959dc954d967f9ea9e03503d8689df1fda92e5287fdf144
+    - path: packages/client/web/src/index.ts
+      sha256: 96af028198576d59bfe4694222869c1b274400d470e9a9263fa4b22b47c657ad
+    - path: packages/experimental/timeline/src/index.ts
+      sha256: aa5199f9c3d956dba778299830427c9cb9b304550272f04dc4b569762edbb697
+    - path: packages/host/webserver/package.json
+      sha256: e5e40b09f716a0bbadbe41fae254c926a1816b2acd972e020edf73d2c7af5477
+    - path: packages/host/webserver/src/index.ts
+      sha256: bf77537d4cd43a58d2aace2b9ed88fce3da14a727252404818d988724aa8f0d2
+    - path: packages/client/tsdown.client.ts
+      sha256: 9f666e4001c8a2673610bf58658aa8ade18311eeb2da8b8570426aaa55835d0a
+  rrsi:
+    repository: https://github.com/google-research/rrsi.git
+    commit: be50316e1db05914068a973f322770ef08ed7ba1
+    directory: rrsi
+    license: Apache-2.0
+    usage: interface-and-mechanism-reference; no upstream runtime vendored
+    inspected_files:
+    - path: LICENSE
+      sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    - path: domains/coding/adapter.py
+      sha256: d2a1a2f4ff842b8f759f11cb7ac4103f7908e1aa852aaf8a755baa301c100dda
+    - path: pyproject.toml
+      sha256: bd637e87f27fa2a3b89ace2e34dd7b2fdad9562e8ba3b716ca1a95932666677a
+    - path: rrsi/config.py
+      sha256: 4bc30a3a2e6ed42a9e2efea2d7746ce2890119c76ff8fbbd4bb64cfd2f82bd8c
+    - path: rrsi/domain.py
+      sha256: 92748d41fc46f01724a49f8698fb8b49fa129a7b0b39fe29e600322f10c4f1fb
+    - path: rrsi/evaluate.py
+      sha256: e361eb0de5c56a70493757bf1036290b230ab7cacfe88f3ac86b5a36cbfead2f
+    - path: rrsi/selection.py
+      sha256: 5142043947117e3a28167fdbdddf824293e7a79bdb5f7e90a4ebc908bed7d663
+  dsh-self-evolving:
+    repository: https://github.com/timwhitez/dsh-self-evolving.git
+    commit: d0f3c80473df1c21a6c8fb011aae6b7767669317
+    directory: dsh-self-evolving
+    license: Apache-2.0
+    usage: interface-and-mechanism-reference; no upstream runtime vendored
+    inspected_files:
+    - path: LICENSE
+      sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+    - path: benchmark-adapters/terminal-bench/src/job-config.ts
+      sha256: 3d5dc98b675c2ef3f88928000a6bd7e089d1f7c8cf8c7c53d1d665e2a885e0a3
+    - path: benchmark-adapters/terminal-bench/src/normalizer.ts
+      sha256: c4f605c8711a2e46cd5cb8388438118d2c05ea8d0dfaa9df53d9e7a8b7499a8f
+    - path: packages/candidate-sdk/src/v011/admission.ts
+      sha256: aaab586a533dd4cabff970a8c81bcbe6a16d78fdb1d16c5658d953be1d4d4c04
+    - path: packages/candidate-sdk/src/v011/loader-probe-worker.ts
+      sha256: b02f71fbe7d06376af3cc886fc555954789f6d8a88329fcf3efdbfcf96638bbc
+  harbor:
+    repository: https://github.com/harbor-framework/harbor.git
+    commit: d7addb13bc671c4352ad3b5f8406ade09f302aeb
+    directory: harbor
+    license: Apache-2.0
+    usage: interface-and-mechanism-reference; no upstream runtime vendored
+    inspected_files:
+    - path: LICENSE
+      sha256: c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+    - path: pyproject.toml
+      sha256: a9a683d951de43a1c28e79d458c398ab1f20259ced92657e8ec906d4f3baa1c8
+    - path: src/harbor/agents/base.py
+      sha256: 39362c4d34d96cb1cc5dd8a07d9ea59f83c4fa49421f72a88ecc452def68ed2a
+    - path: src/harbor/agents/installed/base.py
+      sha256: 2421d6fdaa4294c290048ddbbf499b5bc5616dcca3cc4ae7f7a96111a6de2da2
+    - path: src/harbor/models/agent/context.py
+      sha256: 163e3741b19f37ed9dc74d10ce2bda21cbd48d8d29d2b5be918accf7bd43ab81
+  deepagents:
+    repository: https://github.com/langchain-ai/deepagents.git
+    commit: 865eacb852b2a337b619d189bc7bd391e2eec069
+    directory: deepagents
+    license: MIT
+    usage: interface-and-mechanism-reference; no upstream runtime vendored
+    inspected_files:
+    - path: LICENSE
+      sha256: 4ec67e4ca6e6721dba849b2ca82261597c86a61ee214bbf21416006b7b2d0478
+    - path: libs/deepagents/deepagents/middleware/filesystem.py
+      sha256: 2fc0bba6ce3d54bb337513b2b80afb7401d81de48d82e15c97b967d1e2ce4c2f
+  openhands-sdk:
+    repository: https://github.com/OpenHands/software-agent-sdk.git
+    commit: 7b954a3e9f27e806ca97c7e8901daf891f526096
+    directory: software-agent-sdk
+    license: MIT
+    usage: interface-and-mechanism-reference; no upstream runtime vendored
+    inspected_files:
+    - path: LICENSE
+      sha256: 14a9b631c658eee682c6c2973525fbdf808c3457176bc47513052c559cc5ce86
+    - path: openhands-sdk/openhands/sdk/workspace/base.py
+      sha256: 0c41c50b4542af180c930c89c451189196993af09fbfdd9c74c3519136291602
+  harnessmm:
+    repository: https://github.com/YuhuaJiang2002/HarnessMM.git
+    commit: f8c95a8558ec998bf8d31376e783cbea6b9d48c2
+    directory: harnessmm
+    license: Apache-2.0
+    usage: mechanism reference; implementation not vendored
+    inspected_files:
+    - path: harnessmm/evaluation/deployment_token_accounting.py
+      sha256: 63ea2d0cef18ea2b17a635d4647d8da3fcafa1b0ca465fe9898b4554f5d28752
+  harness2:
+    repository: https://github.com/google-research/harness2.git
+    commit: 6868817518876de8fd170c6a8354daca273b6191
+    directory: harness2
+    license: Apache-2.0
+    usage: mechanism reference; implementation not vendored
+    inspected_files:
+    - path: harness2/core/recursion.py
+      sha256: 8d689c4142d274479152951f16805561eb3bc0e144bca127e40a0a955c746105
+    - path: harness2/core/selection.py
+      sha256: 2cb3353b2fd4ec72e6322f2c1f35db1ff2cdab88b0b50c8809d1841d235cb92f
+runtime:
+  dsh_version: 0.2.3-alpha.3
+  cordis_version: 4.2.0-alpha.2
+  node: ^24.22.3 || >=26.13.1
+  pnpm: 11.28.5
+  python_control_plane: '>=3.11'
+  python_harbor: '>=3.12'
+  candidate_image_digest: null
+  dependency_lock_status: pnpm-lock.yaml resolved with pnpm 11.28.5; requirements-dev.lock
+    records tested Python dependencies
+  native_ui:
+    package: '@evodsh/evolution-ui'
+    dsh_version: 0.2.3-alpha.3
+    panel_id: evodsh-evolution
+    transport: DSH shared /api via connection.rpc.intercept; owner-only read queries
+assets:
+  gyy_pig:
+    repository: https://github.com/jdecked/twemoji
+    commit: b6b55fef1e8636b540a6d016a4729ca8cdf2e60b
+    source_path: assets/svg/1f437.svg
+    license: CC-BY-4.0
+    license_url: https://creativecommons.org/licenses/by/4.0/
+    copyright: Twemoji graphics — Twitter, Inc. and other contributors; maintained
+      by jdecked/twemoji
+    sha256: ea4dc77fdf5e91c1cac823dc7dc7108bf7cf08c4fa44ccf9492ebd332be0af01
+    derivative: gyy-pig.svg
+    modifications: Gyy palette, rounded framing, anime eye highlights, blush, forelock
+      and sparkle; original pig silhouette and snout retained
+    derivative_sha256: 0c12b95934ff3f9fb63cb9ec057bde81178a151d144e4fd09a948e1489ed27cd
+runtime_capabilities:
+  reviewed_on: '2026-12-02'
+  dsh_commit: 841f76d3c51966375ebed9b25512ebce4ac02079
+  npm_version: 0.2.3-alpha.3
+  inspected_files:
+  - path: packages/llm/llm-pi-ai/README.md
+    sha256: 2de0d5545397fa70678b71b984a7ce41f6d599a3f5dc0244b93d2495a3b94527
+  - path: packages/llm/llm-pi-ai/src/stream.ts
+    sha256: db1a34ef240c555d39cb4f0b61b5e80d6c028d63e5095b500d96e82395a47786
+  - path: packages/mcp/mcp-manager/README.md
+    sha256: 955b2a5c35f86b1134afc0ae1852d3b5ffac761158ced5bbef18f7a91a058832
+  - path: packages/mcp/mcp-manager/src/server-row.ts
+    sha256: cfaf12bd26ff30c2f1a978e1a984466af35221693cf4fecd60c65083d646dce2
+  - path: packages/skill/skill-filesystem/README.md
+    sha256: 0faf6a5cb3e9fe45dde4b6e33695530ff3b77895fe6de2d7b0de96f0a8fcbc77
+  - path: packages/compaction/compaction-basic/README.md
+    sha256: 4ce590ef95f83552e0f315c497b76fcf7c30064b7217196bed25e8665174efde
+  - path: packages/experimental/client-ui-stats/src/client/index.ts
+    sha256: 922eaff85694558c923f99df24b16ea4a51b4d6f1ff5353f16d71bd4b365048c
+  - path: packages/client/connection/src/rpc-host.ts
+    sha256: 41eaf30c5942c6f0fc785f3db3f7710a7840abc40479baf5a31c65dea3b9f80d
+rsi_lab_review:
+  reviewed_on: '2026-12-02'
+  delivery_verified_on: '2026-12-03'
+  repositories:
+  - repository: deepseek-ai/deepseek-harness
+    commit: 841f76d3c51966375ebed9b25512ebce4ac02079
+    date: '2026-11-28T11:40:37Z'
+    inspected_files:
+    - path: README.md
+      sha256: 0f5516be2acde776f05572cbc8c3093c90549afe04ce118e11157d073d5d15f4
+    - path: packages/client/ui-theme/src/styles/base.css
+      sha256: 803926ce39f5ea48b652021d06b6ca65c4acc7be2c5c4e19bd904ab1dabf0b67
+  - repository: google-research/rrsi
+    commit: be50316e1db05914068a973f322770ef08ed7ba1
+    date: '2026-09-23T22:16:24Z'
+    inspected_files:
+    - path: README.md
+      sha256: 4aa475cf0dea8b281fae48ae12f8c201e05fbdb1f55b8b3d87ff3dee0dcf8a93
+  - repository: syr-cn/PluginRSI
+    commit: bafab39e4c62b7f0aa252f2ffd891886b45c82f8
+    date: '2026-10-18T05:21:23Z'
+    inspected_files:
+    - path: README.md
+      sha256: 747ac8390029c004ae4d23e974ee2ef444541602662a8ed73067dbb35b9874d4
+    - path: LICENSE
+      sha256: b2a140c312338025ec77a010c5ceb7d7e32327c2540f907146fa7c3398c617f9
+    - path: seeds/plugin_library/memory/prior_component_credit/v0001/implementation.py
+      sha256: bdf57cbde36fa64d45f92acc99a76130269aa08369081b8f4e51882beea19a51
+    - path: src/pluginrsi/search/loop.py
+      sha256: 08fd526a2cea68fb26f42a876dc12514cdac7b2ac1d34996ce0f214fabefe460
+    - path: src/pluginrsi/search/selection.py
+      sha256: 8b4e48c5321d96f4c5c6a7be909694b4315ca33ee69a69aadcd2233bd3c80a70
+    - path: src/pluginrsi/search/store.py
+      sha256: 85be930bdb141335a1573d63fc02d928bec43afc78ea70aaa36cca8e0735f4ee
+  - repository: stanford-iris-lab/meta-harness
+    commit: 430235011563837090d9c608f8ab4a72dc053de4
+    date: '2026-11-29T05:28:34Z'
+    inspected_files:
+    - path: README.md
+      sha256: 1ab9207269fdb2c7dbe6e7136adbb1ced914e73ed8ceae33b8e59e0361616836
+    - path: LICENSE
+      sha256: 6fda8a33f4381e19a48a6a597ff8353cc9fbe97eccc1377a5fb6dd6f9ed49f76

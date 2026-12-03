@@ -1,0 +1,31 @@
+# Reviewed local overlay. Install the built @evodsh/evolution-ui package first.
+- insert:
+    - id: evodsh-evolution-ui
+      name: '@evodsh/evolution-ui'
+      config:
+        projectRoot: !!js process.cwd()
+        stateDirectory: !!js process.cwd() + "/.evodsh"
+        python: !!js process.cwd() + "/.venv/bin/python"
+    - id: ui-stats
+      name: '@deepseek-ai/dsh-experimental-client-ui-stats'
+    - id: gyy-evidence-mcp
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      config:
+        serverName: gyy-evidence
+        transport: stdio
+        command: !!js process.cwd() + "/.venv/bin/python"
+        args: !!js '[process.cwd() + "/scripts/evidence_mcp.py", "--state-dir", process.cwd() + "/.evodsh"]'
+        cwd: !!js process.cwd()
+        toolLoading: eager
+- id: llm-pi-ai
+  config:
+    providers:
+      openai:
+        apiKeyEnv: OPENAI_API_KEY
+        retryPolicy: {mode: normal, maxRetries: 1}
+      anthropic:
+        apiKeyEnv: ANTHROPIC_API_KEY
+        retryPolicy: {mode: normal, maxRetries: 1}
+      google:
+        apiKeyEnv: GEMINI_API_KEY
+        retryPolicy: {mode: normal, maxRetries: 1}

@@ -1,0 +1,68 @@
+# Used only by scripts/run_live.py. The real API key stays inside the gateway.
+- insert:
+    - id: evodsh-live-provider
+      name: '@deepseek-ai/dsh-llm-pi-ai/provider'
+      config:
+        provider: evodsh-budget
+        displayName: Gyy · DeepSeek Flash / Budget gateway
+        apiKeyEnv: EVODSH_GATEWAY_TOKEN
+        api: openai-completions
+        baseURL: http://127.0.0.1:5081/v1
+        retryPolicy:
+          mode: normal
+          maxRetries: 0
+        compat:
+          supportsDeveloperRole: false
+          supportsReasoningEffort: false
+          supportsUsageInStreaming: true
+          maxTokensField: max_tokens
+          thinkingFormat: deepseek
+        models:
+          - id: deepseek-flash
+            name: Gyy · Flash · 512 token cap
+            contextWindow: 1000000
+            maxTokens: 512
+            reasoningEfforts: false
+    - id: preset-gyy-evidence
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: gyy-evidence
+        order: 0
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are Gyy's EvoDSH evidence reviewer. Respond in Chinese. Follow the evidence-review skill. Use only read-only evidence tools; never invent data.
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              includeDefaultRoots: false
+              customSkillDirs: !!js '[process.cwd() + "/.agents/skills"]'
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+                config:
+                  headroomTokens: 2048
+                  retainTokens: 4096
+                  maxTokens: 512
+                  compactionRetries: 0
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+- id: agent-default-model
+  config:
+    provider: evodsh-budget
+    model: deepseek-flash
+- id: agent-preset-registry
+  config:
+    default: gyy-evidence
+- id: llm-retry
+  disabled: true
+- id: session-title-llm
+  disabled: true

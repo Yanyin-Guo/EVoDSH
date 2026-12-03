@@ -1,0 +1,5 @@
+{
+  "profile": "sdk",
+  "description": "Official pinned DSH SDK runtime; no EvoDSH prompt contributions.",
+  "patches": []
+}

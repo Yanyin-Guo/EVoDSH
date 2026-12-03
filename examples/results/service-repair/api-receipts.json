@@ -1,0 +1,1273 @@
+[
+  {
+    "id": "89780ce6326778b7ea573ee5",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.0010743",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "usage": {
+      "prompt_tokens": 3353,
+      "completion_tokens": 57,
+      "total_tokens": 3410,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 3353
+    },
+    "estimatedUsd": "0.0010743"
+  },
+  {
+    "id": "87f8f77e673bd17a40f0ea92",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000120168",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "usage": {
+      "prompt_tokens": 3546,
+      "completion_tokens": 29,
+      "total_tokens": 3575,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 218
+    },
+    "estimatedUsd": "0.000120168"
+  },
+  {
+    "id": "2cb3e23fc2eaea830011fd99",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000270936",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "usage": {
+      "prompt_tokens": 3650,
+      "completion_tokens": 160,
+      "total_tokens": 3810,
+      "prompt_tokens_details": {
+        "cached_tokens": 3456
+      },
+      "prompt_cache_hit_tokens": 3456,
+      "prompt_cache_miss_tokens": 194
+    },
+    "estimatedUsd": "0.000270936"
+  },
+  {
+    "id": "6c7c3a6ea375c586f0ea8c4b",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000099072",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "usage": {
+      "prompt_tokens": 3852,
+      "completion_tokens": 29,
+      "total_tokens": 3881,
+      "prompt_tokens_details": {
+        "cached_tokens": 3712
+      },
+      "prompt_cache_hit_tokens": 3712,
+      "prompt_cache_miss_tokens": 140
+    },
+    "estimatedUsd": "0.000099072"
+  },
+  {
+    "id": "caa98800f768ea1303076ed0",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000300372",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "usage": {
+      "prompt_tokens": 3923,
+      "completion_tokens": 179,
+      "total_tokens": 4102,
+      "prompt_tokens_details": {
+        "cached_tokens": 3712
+      },
+      "prompt_cache_hit_tokens": 3712,
+      "prompt_cache_miss_tokens": 211
+    },
+    "estimatedUsd": "0.000300372"
+  },
+  {
+    "id": "2cc8cd9cac29d85adfb69980",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000211764",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3355,
+      "completion_tokens": 59,
+      "total_tokens": 3414,
+      "prompt_tokens_details": {
+        "cached_tokens": 2944
+      },
+      "prompt_cache_hit_tokens": 2944,
+      "prompt_cache_miss_tokens": 411
+    },
+    "estimatedUsd": "0.000211764"
+  },
+  {
+    "id": "17babbeac71289d69d358e11",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000288168",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3562,
+      "completion_tokens": 165,
+      "total_tokens": 3727,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 234
+    },
+    "estimatedUsd": "0.000288168"
+  },
+  {
+    "id": "7257f19dc0046d59149b187f",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000111804",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3769,
+      "completion_tokens": 29,
+      "total_tokens": 3798,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 185
+    },
+    "estimatedUsd": "0.000111804"
+  },
+  {
+    "id": "7b3f220e8422418213bf2a26",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000359904",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3840,
+      "completion_tokens": 218,
+      "total_tokens": 4058,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 256
+    },
+    "estimatedUsd": "0.000359904"
+  },
+  {
+    "id": "d2cdca1eee3fbe0fe21e3622",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000212664",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3354,
+      "completion_tokens": 60,
+      "total_tokens": 3414,
+      "prompt_tokens_details": {
+        "cached_tokens": 2944
+      },
+      "prompt_cache_hit_tokens": 2944,
+      "prompt_cache_miss_tokens": 410
+    },
+    "estimatedUsd": "0.000212664"
+  },
+  {
+    "id": "d8ae953fa1c57d8acc19a934",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000264768",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3564,
+      "completion_tokens": 145,
+      "total_tokens": 3709,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 236
+    },
+    "estimatedUsd": "0.000264768"
+  },
+  {
+    "id": "75b5c275ca3eb20f72e118d6",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000106104",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3750,
+      "completion_tokens": 29,
+      "total_tokens": 3779,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 166
+    },
+    "estimatedUsd": "0.000106104"
+  },
+  {
+    "id": "77ae1240a905f8081b500290",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000242604",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3821,
+      "completion_tokens": 125,
+      "total_tokens": 3946,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 237
+    },
+    "estimatedUsd": "0.000242604"
+  },
+  {
+    "id": "6502ea6ab0c2193bb39be77e",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.0003882",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 1046,
+      "completion_tokens": 62,
+      "total_tokens": 1108,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 1046
+    },
+    "estimatedUsd": "0.0003882"
+  },
+  {
+    "id": "e0f806b3e22cd10f46a5d759",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000332232",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3930,
+      "completion_tokens": 47,
+      "total_tokens": 3977,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 858
+    },
+    "estimatedUsd": "0.000332232"
+  },
+  {
+    "id": "2415d5a8669a94df9277d9f1",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000213708",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4113,
+      "completion_tokens": 122,
+      "total_tokens": 4235,
+      "prompt_tokens_details": {
+        "cached_tokens": 3968
+      },
+      "prompt_cache_hit_tokens": 3968,
+      "prompt_cache_miss_tokens": 145
+    },
+    "estimatedUsd": "0.000213708"
+  },
+  {
+    "id": "c5a026abfa333f0cd99a3083",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000113676",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4277,
+      "completion_tokens": 29,
+      "total_tokens": 4306,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "prompt_cache_hit_tokens": 4096,
+      "prompt_cache_miss_tokens": 181
+    },
+    "estimatedUsd": "0.000113676"
+  },
+  {
+    "id": "513138de05e1f09f1518c8a7",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000328776",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4334,
+      "completion_tokens": 194,
+      "total_tokens": 4528,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "prompt_cache_hit_tokens": 4096,
+      "prompt_cache_miss_tokens": 238
+    },
+    "estimatedUsd": "0.000328776"
+  },
+  {
+    "id": "9aee489fcb8c7115c120f380",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000353532",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3937,
+      "completion_tokens": 63,
+      "total_tokens": 4000,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 865
+    },
+    "estimatedUsd": "0.000353532"
+  },
+  {
+    "id": "2dadf1639f46d70ae0c7e283",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000289008",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4148,
+      "completion_tokens": 176,
+      "total_tokens": 4324,
+      "prompt_tokens_details": {
+        "cached_tokens": 3968
+      },
+      "prompt_cache_hit_tokens": 3968,
+      "prompt_cache_miss_tokens": 180
+    },
+    "estimatedUsd": "0.000289008"
+  },
+  {
+    "id": "eeefd2f3aeb3961fae8039a9",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000102744",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4366,
+      "completion_tokens": 29,
+      "total_tokens": 4395,
+      "prompt_tokens_details": {
+        "cached_tokens": 4224
+      },
+      "prompt_cache_hit_tokens": 4224,
+      "prompt_cache_miss_tokens": 142
+    },
+    "estimatedUsd": "0.000102744"
+  },
+  {
+    "id": "09e297259622ebc2898fcf82",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000399444",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4423,
+      "completion_tokens": 262,
+      "total_tokens": 4685,
+      "prompt_tokens_details": {
+        "cached_tokens": 4224
+      },
+      "prompt_cache_hit_tokens": 4224,
+      "prompt_cache_miss_tokens": 199
+    },
+    "estimatedUsd": "0.000399444"
+  },
+  {
+    "id": "c15d563e14e78ec0dfb9e44c",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000448932",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3939,
+      "completion_tokens": 142,
+      "total_tokens": 4081,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 867
+    },
+    "estimatedUsd": "0.000448932"
+  },
+  {
+    "id": "95d45a3d92cc8bd9192d9f11",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000104808",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4122,
+      "completion_tokens": 29,
+      "total_tokens": 4151,
+      "prompt_tokens_details": {
+        "cached_tokens": 3968
+      },
+      "prompt_cache_hit_tokens": 3968,
+      "prompt_cache_miss_tokens": 154
+    },
+    "estimatedUsd": "0.000104808"
+  },
+  {
+    "id": "e65396c2a2a4d95017a584c3",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000254508",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4193,
+      "completion_tokens": 136,
+      "total_tokens": 4329,
+      "prompt_tokens_details": {
+        "cached_tokens": 3968
+      },
+      "prompt_cache_hit_tokens": 3968,
+      "prompt_cache_miss_tokens": 225
+    },
+    "estimatedUsd": "0.000254508"
+  },
+  {
+    "id": "8e71bdf9ca022d8a01e67258",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000750708",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 2999,
+      "completion_tokens": 64,
+      "total_tokens": 3063,
+      "prompt_tokens_details": {
+        "cached_tokens": 768
+      },
+      "prompt_cache_hit_tokens": 768,
+      "prompt_cache_miss_tokens": 2231
+    },
+    "estimatedUsd": "0.000750708"
+  },
+  {
+    "id": "fafb7b071064ded9fc51554c",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000307032",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3546,
+      "completion_tokens": 122,
+      "total_tokens": 3668,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 474
+    },
+    "estimatedUsd": "0.000307032"
+  },
+  {
+    "id": "94ca992281e3efb3f7ece756",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000131736",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3710,
+      "completion_tokens": 29,
+      "total_tokens": 3739,
+      "prompt_tokens_details": {
+        "cached_tokens": 3456
+      },
+      "prompt_cache_hit_tokens": 3456,
+      "prompt_cache_miss_tokens": 254
+    },
+    "estimatedUsd": "0.000131736"
+  },
+  {
+    "id": "3e9abd459dabe9beee6d9733",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000204204",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3781,
+      "completion_tokens": 103,
+      "total_tokens": 3884,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 197
+    },
+    "estimatedUsd": "0.000204204"
+  },
+  {
+    "id": "5df8d46e96d9ba0e6cac142c",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000238332",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3553,
+      "completion_tokens": 63,
+      "total_tokens": 3616,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 481
+    },
+    "estimatedUsd": "0.000238332"
+  },
+  {
+    "id": "c4f6db9f4e14627c211aee87",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000272304",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3764,
+      "completion_tokens": 164,
+      "total_tokens": 3928,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 180
+    },
+    "estimatedUsd": "0.000272304"
+  },
+  {
+    "id": "733a5e7bf203830691a42b51",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000134472",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3970,
+      "completion_tokens": 29,
+      "total_tokens": 3999,
+      "prompt_tokens_details": {
+        "cached_tokens": 3712
+      },
+      "prompt_cache_hit_tokens": 3712,
+      "prompt_cache_miss_tokens": 258
+    },
+    "estimatedUsd": "0.000134472"
+  },
+  {
+    "id": "1d28bada5ded7254b6ad4da8",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.00045954",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4027,
+      "completion_tokens": 317,
+      "total_tokens": 4344,
+      "prompt_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "prompt_cache_hit_tokens": 3840,
+      "prompt_cache_miss_tokens": 187
+    },
+    "estimatedUsd": "0.00045954"
+  },
+  {
+    "id": "d01fe2b5538c64a52ff8881f",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000337332",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3555,
+      "completion_tokens": 145,
+      "total_tokens": 3700,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 483
+    },
+    "estimatedUsd": "0.000337332"
+  },
+  {
+    "id": "5e9d199c77ccfbccde46fbb6",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000103404",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3741,
+      "completion_tokens": 29,
+      "total_tokens": 3770,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 157
+    },
+    "estimatedUsd": "0.000103404"
+  },
+  {
+    "id": "be00a4118e4ea058f2c893f8",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000179904",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3812,
+      "completion_tokens": 75,
+      "total_tokens": 3887,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 228
+    },
+    "estimatedUsd": "0.000179904"
+  },
+  {
+    "id": "0f21cf74254a0b95b5c6d750",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000210864",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3352,
+      "completion_tokens": 59,
+      "total_tokens": 3411,
+      "prompt_tokens_details": {
+        "cached_tokens": 2944
+      },
+      "prompt_cache_hit_tokens": 2944,
+      "prompt_cache_miss_tokens": 408
+    },
+    "estimatedUsd": "0.000210864"
+  },
+  {
+    "id": "9f7f723f7df613f9a192bf68",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000139368",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3542,
+      "completion_tokens": 46,
+      "total_tokens": 3588,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 214
+    },
+    "estimatedUsd": "0.000139368"
+  },
+  {
+    "id": "d132e7e1223c6cc80bdb731c",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000376104",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4122,
+      "completion_tokens": 161,
+      "total_tokens": 4283,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 538
+    },
+    "estimatedUsd": "0.000376104"
+  },
+  {
+    "id": "d64c5df5c75c60f4d830d040",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000127776",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4324,
+      "completion_tokens": 29,
+      "total_tokens": 4353,
+      "prompt_tokens_details": {
+        "cached_tokens": 4096
+      },
+      "prompt_cache_hit_tokens": 4096,
+      "prompt_cache_miss_tokens": 228
+    },
+    "estimatedUsd": "0.000127776"
+  },
+  {
+    "id": "e02148db16977d01645dd572",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000305844",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4395,
+      "completion_tokens": 191,
+      "total_tokens": 4586,
+      "prompt_tokens_details": {
+        "cached_tokens": 4224
+      },
+      "prompt_cache_hit_tokens": 4224,
+      "prompt_cache_miss_tokens": 171
+    },
+    "estimatedUsd": "0.000305844"
+  },
+  {
+    "id": "d327328c76a36a571d94eaaf",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000223632",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3568,
+      "completion_tokens": 47,
+      "total_tokens": 3615,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 496
+    },
+    "estimatedUsd": "0.000223632"
+  },
+  {
+    "id": "4b9c89378fec293388d956aa",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000259704",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3746,
+      "completion_tokens": 158,
+      "total_tokens": 3904,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 162
+    },
+    "estimatedUsd": "0.000259704"
+  },
+  {
+    "id": "29f75852840fd69b6efb43c9",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000126972",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3945,
+      "completion_tokens": 29,
+      "total_tokens": 3974,
+      "prompt_tokens_details": {
+        "cached_tokens": 3712
+      },
+      "prompt_cache_hit_tokens": 3712,
+      "prompt_cache_miss_tokens": 233
+    },
+    "estimatedUsd": "0.000126972"
+  },
+  {
+    "id": "c88f13ef0558e9dc97aa79ee",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000218364",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3357,
+      "completion_tokens": 64,
+      "total_tokens": 3421,
+      "prompt_tokens_details": {
+        "cached_tokens": 2944
+      },
+      "prompt_cache_hit_tokens": 2944,
+      "prompt_cache_miss_tokens": 413
+    },
+    "estimatedUsd": "0.000218364"
+  },
+  {
+    "id": "5674b54177abecad0feb692c",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000262968",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3566,
+      "completion_tokens": 143,
+      "total_tokens": 3709,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 238
+    },
+    "estimatedUsd": "0.000262968"
+  },
+  {
+    "id": "44b15cfd665a7aade60a84f4",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000326532",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3555,
+      "completion_tokens": 136,
+      "total_tokens": 3691,
+      "prompt_tokens_details": {
+        "cached_tokens": 3072
+      },
+      "prompt_cache_hit_tokens": 3072,
+      "prompt_cache_miss_tokens": 483
+    },
+    "estimatedUsd": "0.000326532"
+  },
+  {
+    "id": "2a31ca4258bc37c5584efd3f",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000162768",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3568,
+      "completion_tokens": 59,
+      "total_tokens": 3627,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 240
+    },
+    "estimatedUsd": "0.000162768"
+  },
+  {
+    "id": "f9e7007853955378ded66650",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000293304",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3758,
+      "completion_tokens": 183,
+      "total_tokens": 3941,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 174
+    },
+    "estimatedUsd": "0.000293304"
+  },
+  {
+    "id": "6addea19feb233fe4c944f7c",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.00010044",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3982,
+      "completion_tokens": 29,
+      "total_tokens": 4011,
+      "prompt_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "prompt_cache_hit_tokens": 3840,
+      "prompt_cache_miss_tokens": 142
+    },
+    "estimatedUsd": "0.00010044"
+  },
+  {
+    "id": "6351908f85ca11e6797027fc",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.00040554",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 4039,
+      "completion_tokens": 269,
+      "total_tokens": 4308,
+      "prompt_tokens_details": {
+        "cached_tokens": 3840
+      },
+      "prompt_cache_hit_tokens": 3840,
+      "prompt_cache_miss_tokens": 199
+    },
+    "estimatedUsd": "0.00040554"
+  },
+  {
+    "id": "cc2e5e48fd0cfd499072541e",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.0001347",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3357,
+      "completion_tokens": 57,
+      "total_tokens": 3414,
+      "prompt_tokens_details": {
+        "cached_tokens": 3200
+      },
+      "prompt_cache_hit_tokens": 3200,
+      "prompt_cache_miss_tokens": 157
+    },
+    "estimatedUsd": "0.0001347"
+  },
+  {
+    "id": "52f5590905deddc200ceb161",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000241668",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3559,
+      "completion_tokens": 127,
+      "total_tokens": 3686,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 231
+    },
+    "estimatedUsd": "0.000241668"
+  },
+  {
+    "id": "948b7f5a85abc8e6031e18e8",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000099804",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3729,
+      "completion_tokens": 29,
+      "total_tokens": 3758,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 145
+    },
+    "estimatedUsd": "0.000099804"
+  },
+  {
+    "id": "5635c2163189130c34d0c074",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000284304",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3800,
+      "completion_tokens": 165,
+      "total_tokens": 3965,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 216
+    },
+    "estimatedUsd": "0.000284304"
+  },
+  {
+    "id": "16b07f06d01b2ed7e9edb5be",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000240468",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3555,
+      "completion_tokens": 127,
+      "total_tokens": 3682,
+      "prompt_tokens_details": {
+        "cached_tokens": 3328
+      },
+      "prompt_cache_hit_tokens": 3328,
+      "prompt_cache_miss_tokens": 227
+    },
+    "estimatedUsd": "0.000240468"
+  },
+  {
+    "id": "17f8f85f150c0e04aca2efcc",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000098604",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3725,
+      "completion_tokens": 29,
+      "total_tokens": 3754,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 141
+    },
+    "estimatedUsd": "0.000098604"
+  },
+  {
+    "id": "7c26f2a66cba299850a41402",
+    "model": "deepseek-flash",
+    "status": "completed",
+    "chargedUsd": "0.000194304",
+    "priceDate": "2026-12-02",
+    "priceSource": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "currency": "USD",
+    "pricing": "peak-list-estimate",
+    "servedModel": "deepseek-flash",
+    "usage": {
+      "prompt_tokens": 3796,
+      "completion_tokens": 91,
+      "total_tokens": 3887,
+      "prompt_tokens_details": {
+        "cached_tokens": 3584
+      },
+      "prompt_cache_hit_tokens": 3584,
+      "prompt_cache_miss_tokens": 212
+    },
+    "estimatedUsd": "0.000194304"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/jdecked/twemoji",
+  "commit": "b6b55fef1e8636b540a6d016a4729ca8cdf2e60b",
+  "source_path": "assets/svg/1f437.svg",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "copyright": "Twemoji graphics \u2014 Twitter, Inc. and other contributors; maintained by jdecked/twemoji",
+  "sha256": "ea4dc77fdf5e91c1cac823dc7dc7108bf7cf08c4fa44ccf9492ebd332be0af01",
+  "derivative": "gyy-pig.svg",
+  "modifications": "Gyy palette, rounded framing, anime eye highlights, blush, forelock and sparkle; original pig silhouette and snout retained"
+}

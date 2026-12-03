@@ -1,0 +1,5 @@
+{
+  "profile": "sdk",
+  "description": "Use a reviewed Cordis patch containing trace-recorder and an approved evidence snapshot; see docs/integration.md.",
+  "requiresExplicitPatch": true
+}
