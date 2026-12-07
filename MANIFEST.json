@@ -153,8 +153,8 @@
     },
     {
       "path": "media/rsi-effect.gif",
-      "bytes": 191040,
-      "sha256": "d8a31380e7da6dd3cb1c1f1945fbf29cecf7957aec6b0b66e67d2c3e6c15ce3e"
+      "bytes": 505384,
+      "sha256": "25de4dd9d6a8b73a212259650ef390e38d170a22f17f65d84769d32d3f211d73"
     },
     {
       "path": "package.json",
