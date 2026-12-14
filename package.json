@@ -13,6 +13,7 @@
     "build": "tsc",
     "test": "node --experimental-strip-types --test tests/runtime.test.ts",
     "test:integration": "node --test tests/dsh-integration.test.mjs",
+    "build:rsi-profile": "node scripts/build-rsi-profile.mjs",
     "build:evolution-ui": "node scripts/build-evolution-ui.mjs",
     "test:native-ui": "node --test tests/native-ui.test.mjs",
     "web:evodsh": "node scripts/dsh-local.mjs web --patch profiles/evodsh-web.cordis.yml --host 127.0.0.1 --port 5080 --no-open",

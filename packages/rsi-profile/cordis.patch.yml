@@ -1,0 +1,3 @@
+- insert:
+    - id: evodsh-rsi-profile
+      name: '@evodsh/rsi-profile'

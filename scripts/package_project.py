@@ -22,7 +22,7 @@ for name in ['src','packages','tests','scripts','profiles','plugins','configs','
     for path in sorted((ROOT/name).rglob('*')):copy(path)
 for name in ['README.md','AUTHORS.md','LICENSE','THIRD_PARTY_NOTICES.md','pyproject.toml','requirements-dev.lock','requirements-media.txt','package.json','pnpm-lock.yaml','pnpm-workspace.yaml','tsconfig.json','upstream.lock.yaml','.gitignore','.env.example']:
     copy(ROOT/name)
-for name in ['architecture.md','usage.md','research.md','experiments.md','extensions.md','source-provenance.md','technical-design.md']:
+for name in ['architecture.md','usage.md','research.md','experiments.md','extensions.md','source-provenance.md','technical-design.md','rsi-profile.md']:
     copy(ROOT/'docs'/name)
 # A local workspace packaging destination is not an exclusion in the public repo.
 ignore=out/'.gitignore';ignore.write_text(ignore.read_text().replace('Gyy-EvoDSH/\n',''))

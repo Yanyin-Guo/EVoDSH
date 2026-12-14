@@ -33,8 +33,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8610,
-      "sha256": "be537a1854daff7feb0f9f78813e2739d940018fbf229270d1a11ece0a403894"
+      "bytes": 8839,
+      "sha256": "6f8135e586004e9f92639df58ade7692fcd1179923b109adbc06040386beea96"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -75,6 +75,11 @@
       "path": "docs/research.md",
       "bytes": 3384,
       "sha256": "bfa52aea52311a63d0d9a9fd8caa272379cc9212a34a7550d25bc55a6ed3d400"
+    },
+    {
+      "path": "docs/rsi-profile.md",
+      "bytes": 4831,
+      "sha256": "d999c0c33016c60889dd6477b5ec366ba3b9b32f73ed17435fd4fa5075ee1ee0"
     },
     {
       "path": "docs/source-provenance.md",
@@ -158,8 +163,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 2093,
-      "sha256": "c689d5ebdc80756e91a2ca8164ec533c8c85a285600a44923f9471613187f6cb"
+      "bytes": 2156,
+      "sha256": "e9c85728fe7bf6923d56869aa96f3e9f1e11204063e103e59f2c5cf566b22540"
     },
     {
       "path": "packages/dsh-adapter/package.json",
@@ -312,6 +317,21 @@
       "sha256": "8f95306f4341ce44d32644a736471f31520a464e04f25040599f22f40db95602"
     },
     {
+      "path": "packages/rsi-profile/cordis.patch.yml",
+      "bytes": 73,
+      "sha256": "8e4e905602cf316e0f9aed591895ececa363c939211d992436e35ea653f2cef4"
+    },
+    {
+      "path": "packages/rsi-profile/package.json",
+      "bytes": 387,
+      "sha256": "851419d2eb395e7e88466e8dfc1bfd58bfbdf08b0ed34cb2648e65d2716c327a"
+    },
+    {
+      "path": "packages/rsi-profile/src/index.ts",
+      "bytes": 5339,
+      "sha256": "4f85eecf2dcadc7212fd49fb3123fda027bc7ebd231970ab96465f69f026e725"
+    },
+    {
       "path": "packages/schemas/package.json",
       "bytes": 178,
       "sha256": "089188adf5dcc68ff261c4fa9fc161d84ae9854495b572a3bab2936910fccd0f"
@@ -353,8 +373,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "bytes": 829723,
-      "sha256": "1bec5043abbd12ec1107ebc5145aec5b527730a3e4118ebe4ca2781e322823aa"
+      "bytes": 829751,
+      "sha256": "0d120e41cc5eaafb78ea2c8e44e55e2cfc4aa5b900847cad87b734154568f611"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -412,6 +432,11 @@
       "sha256": "2c3541e2569845a050c1405b6684fdd2ce2540d6cdfb66c9bf0c1ad6798b5b97"
     },
     {
+      "path": "scripts/build-rsi-profile.mjs",
+      "bytes": 518,
+      "sha256": "d753ca3a7212216158ff8270e7378e3d947c5d154e4ec140a126d68d8900ff65"
+    },
+    {
       "path": "scripts/coding_actor.mjs",
       "bytes": 1265,
       "sha256": "c73a225278489116e08ae83449c1d7bdd6cdd728b43741a13f66da98005f47ed"
@@ -425,6 +450,11 @@
       "path": "scripts/dashboard_data.py",
       "bytes": 4841,
       "sha256": "e7236fd5d18ce5c54157b912217ba9c4b8412ef232b98077622d60e3ee112538"
+    },
+    {
+      "path": "scripts/demo_rsi_profile.mjs",
+      "bytes": 8131,
+      "sha256": "9dd3cdbd5a00082bd6504446573a3c47dafe7f736aa11598e45b5a3c0b0613da"
     },
     {
       "path": "scripts/dsh-local.mjs",
@@ -473,8 +503,8 @@
     },
     {
       "path": "scripts/package_project.py",
-      "bytes": 2688,
-      "sha256": "7fee29601bbdcd81f6397ebc8b57c692dda2e4e6d492a8ad02a772cff8e5d51c"
+      "bytes": 2705,
+      "sha256": "da9ac5934f52899e328a182012834c036547abcf4c4b5e27455321ea37d695b6"
     },
     {
       "path": "scripts/query_dashboard.py",
@@ -490,6 +520,11 @@
       "path": "scripts/rsi_lab.py",
       "bytes": 818,
       "sha256": "7757ed32f964170f64e16262d0e267624eadec14723c5e907ad35ce16d11cf50"
+    },
+    {
+      "path": "scripts/rsi_profile.py",
+      "bytes": 9122,
+      "sha256": "4d9c4107ce2d60b76ce1ff921d1abd97a622cb0dbe1ca6993bbde5ba153922c1"
     },
     {
       "path": "scripts/run_coding_study.py",
