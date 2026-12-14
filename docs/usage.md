@@ -35,6 +35,17 @@ pnpm web:evodsh
 
 预算路由示例位于 `profiles/live-demo.cordis.yml`。使用 `python scripts/run_live.py` 可启动带预算上限的交互会话，使用 `python scripts/run_research.py` 可运行自定义 RSI 演化实验。
 
+## 通过 MCP 查询服务修复结果
+
+执行 `python scripts/import_showcase.py` 导入公开案例。DSH Web 的 `gyy-evidence` MCP 服务会读取已导入的报告。其他支持 stdio 的 MCP 客户端也可运行 `python scripts/evidence_mcp.py --state-dir .evodsh`。如果客户端的工作目录不是仓库根目录，请使用 Python、脚本和状态目录的绝对路径。
+
+在客户端调用 `inspect_service_repair`：
+
+- `{}` 返回选中的策略、每轮的提议理由与裁决、基线与改进策略的汇总，以及可查询的留出任务 ID。
+- `{"taskId":"ordered-tags"}` 返回指定任务的配对结果，包括通过检查数、模型调用、总 Token、工具操作、耗时和收据哈希。公开示例中该任务两侧均通过 5/5 项检查，模型调用从 5 次减少到 4 次，总 Token 从 20,221 降到 15,887。
+
+工具每次读取时校验报告与收据，以只读方式查询本地数据，无需模型 API。
+
 ## 开发与测试验证
 
 ```bash
